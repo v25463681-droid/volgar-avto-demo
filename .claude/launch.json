@@ -1,17 +1,41 @@
 {
-  "version": "0.0.1",
-  "configurations": [
-    {
-      "name": "backend",
-      "runtimeExecutable": "C:\\Users\\budin\\.tools\\node-v26.15.0-win-x64\\node.exe",
-      "runtimeArgs": ["server/local-backend.mjs"],
-      "port": 54321
-    },
-    {
-      "name": "web",
-      "runtimeExecutable": "C:\\Users\\budin\\.tools\\node-v26.15.0-win-x64\\node.exe",
-      "runtimeArgs": ["node_modules/vite/bin/vite.js"],
-      "port": 5173
-    }
-  ]
+    "version":  "0.0.1",
+    "configurations":  [
+                           {
+                               "name":  "backend",
+                               "runtimeExecutable":  "C:\\Users\\budin\\.tools\\node-v26.15.0-win-x64\\node.exe",
+                               "runtimeArgs":  [
+                                                   "server/local-backend.mjs"
+                                               ],
+                               "port":  54321
+                           },
+                           {
+                               "name":  "web",
+                               "runtimeExecutable":  "C:\\Users\\budin\\.tools\\node-v26.15.0-win-x64\\node.exe",
+                               "runtimeArgs":  [
+                                                   "node_modules/vite/bin/vite.js"
+                                               ],
+                               "port":  5173
+                           },
+                           {
+                               "name":  "backend-blank",
+                               "runtimeExecutable":  "powershell.exe",
+                               "runtimeArgs":  [
+                                                   "-NoProfile",
+                                                   "-Command",
+                                                   "$env:LOCAL_DATA_DIR=\u0027.local/blank\u0027; $env:LOCAL_BACKEND_PORT=\u002754322\u0027; \u0026 \u0027C:\\Users\\budin\\.tools\\node-v26.15.0-win-x64\\node.exe\u0027 server/local-backend.mjs"
+                                               ],
+                               "port":  54322
+                           },
+                           {
+                               "name":  "web-blank",
+                               "runtimeExecutable":  "powershell.exe",
+                               "runtimeArgs":  [
+                                                   "-NoProfile",
+                                                   "-Command",
+                                                   "$env:VITE_SUPABASE_URL=\u0027http://127.0.0.1:54322\u0027; $env:VITE_STUDIO_SLUG=\u0027demo\u0027; \u0026 \u0027C:\\Users\\budin\\.tools\\node-v26.15.0-win-x64\\node.exe\u0027 node_modules/vite/bin/vite.js --port 5174 --strictPort"
+                                               ],
+                               "port":  5174
+                           }
+                       ]
 }

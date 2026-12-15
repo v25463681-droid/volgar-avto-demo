@@ -15,9 +15,11 @@ import { createDb, migrate, callRpc, createUser, verifyUser, addMember } from '.
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const env = loadEnv(join(root, '.env.local'));
-const PORT = Number(env.LOCAL_BACKEND_PORT || 54321);
-const DATA_DIR = join(root, '.local', 'pgdata');
-const STORAGE_DIR = join(root, '.local', 'storage');
+// Process env wins over .env.local, so a second, separate instance can run (e.g. a blank demo).
+const PORT = Number(process.env.LOCAL_BACKEND_PORT || env.LOCAL_BACKEND_PORT || 54321);
+const LOCAL_DIR = process.env.LOCAL_DATA_DIR ? join(root, process.env.LOCAL_DATA_DIR) : join(root, '.local');
+const DATA_DIR = join(LOCAL_DIR, 'pgdata');
+const STORAGE_DIR = join(LOCAL_DIR, 'storage');
 const JWT_SECRET = env.LOCAL_JWT_SECRET || 'local-dev-secret-change-me';
 const ACCESS_TTL = 3600;
 
@@ -198,7 +200,7 @@ const server = http.createServer(async (req, res) => {
         const redirect = url.searchParams.get('redirect_to') || body.redirect_to || 'http://localhost:5173/admin';
         const link = `http://127.0.0.1:${PORT}/auth/v1/verify?token=${token}&type=recovery&redirect_to=${encodeURIComponent(redirect)}`;
         console.log(`[local mail] password reset for ${email}: ${link}`);
-        writeFileSync(join(root, '.local', 'outbox.log'), `${new Date().toISOString()} ${email} ${link}\n`, { flag: 'a' });
+        writeFileSync(join(LOCAL_DIR, 'outbox.log'), `${new Date().toISOString()} ${email} ${link}\n`, { flag: 'a' });
       }
       return send(res, 200, {});
     }
